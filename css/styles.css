@@ -587,10 +587,14 @@ footer p {
   nav {
     margin: 0 16px;
   }
-  nav ul {
+  nav ul, nav ul.open {
     display: flex;
     justify-content: flex-end;
     border-radius: 12px;
+    position: static;
+    width: auto;
+    z-index: auto;
+    background: none;
   }
   nav ul li:hover {
     border-radius: 12px;
@@ -599,7 +603,7 @@ footer p {
     padding: 0.8rem 2rem;
     margin: 0 0.2rem;
     border-radius: 12px;
-    background-color: #FFFFFF;
+    background: #FFFFFF;
     box-shadow: 0 2px 8px 0 rgba(99, 99, 99, 0.2), inset 0px -6px 0px rgba(0, 0, 0, 0.08), inset 0px -2px 0px rgba(0, 0, 0, 0.12);
   }
   nav ul li.active a {
