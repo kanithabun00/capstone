@@ -1,0 +1,44 @@
+/* --------------------------- NAVIGATION --------------------------- */
+nav ul {
+    position: absolute;
+    right: 0;
+}
+
+nav ul.open {
+    width: 300px;
+    z-index: 999;
+}
+
+
+/* --------------------------- MAIN --------------------------- */
+.hero {
+    .overlay {
+        width: 60%;
+        left: 0;
+        top: 65%;
+        margin: 0 1rem;
+        h2 {
+            font-size: 1.6rem;
+            text-align: left;
+            padding: .8rem 1.5rem; 
+        }
+    }
+}
+
+.card-container {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.client {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* --------------------------- FOOTER --------------------------- */
+footer {
+    section {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        place-items: center;
+    }
+}

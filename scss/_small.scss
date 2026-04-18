@@ -1,0 +1,259 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+} // end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $normalWeight;
+    min-width: 320px;
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(249, 86, 79, 0.25),
+            rgba(255, 120, 150, 0.15),
+            transparent 20%
+        );
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+header {
+    display: grid;
+    grid-template-columns: 50px auto 44px;
+    column-gap: 4px;
+    align-items: center; //vertically
+    padding: .6rem $gutter;
+    span {
+        font-size: 1.6rem;
+        font-weight: $mediumWeight;
+        color: $secondaryColor;
+    }
+} // end header
+
+
+/* --------------------------- NAVIGATION --------------------------- */
+#theButton::before {
+    content: "\2630";
+}
+
+#theButton {
+    position: relative;
+    border: none;
+    background: none;
+    font-size: 2rem;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    color: $secondaryColor;
+    cursor: pointer;
+}
+
+nav {
+    position: relative;
+    ul {
+        list-style-type: none;
+        display: none;
+        margin: 0;
+        padding: 0;
+        text-align: right;
+    }
+    ul li a {
+        color: #626262;
+        display: block;
+        font-size: 1rem;
+        padding: 1.2rem $gutter;
+        text-decoration: none;
+        border-bottom: 1px solid #E5E5E5;
+    }
+    ul li a:hover {
+        background: darken($tertiaryColor, 3%);
+    }
+    ul li:last-child a {
+        border-bottom: none;
+    }
+    ul li.active a {
+        color: $primaryColor;
+    }
+}
+
+#theButton.open::before {
+    content: "\2715";
+}
+
+nav ul.open {
+    display: block;
+    background: $tertiaryColor;
+} //end nav
+
+
+/* --------------------------- MAIN --------------------------- */
+main {
+    h1, h2, h3 {
+        text-align: center;
+    }
+    h1 {
+        font-size: 2rem;
+        color: $primaryColor;
+        font-weight: $boldWeight;
+    }
+    h2 {
+        margin-top: 4rem;
+        padding-bottom: 1rem;
+        color: $secondaryColor;
+    }
+    .emphasis {
+        position: relative;
+        display: inline-block;
+        text-align: center;
+        left: 50%;
+        transform: translateX(-50%);
+        &::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 2px;
+            transform: translateX(-50%);
+            width: 28%;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(-45deg, $primaryColor, $secondaryColor);
+        }
+    }
+} 
+
+.hero {
+    position: relative;
+    margin: 1rem $gutter;
+    video {
+        width: 100%;
+        height: auto;
+    }
+    .overlay {
+        position: absolute;
+        width: 70%;
+        right: 0;
+        top: 38%;
+        margin: 0 .5rem;
+        background: rgba(255, 255, 255, .2);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, .3);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, .15);
+        h2 {
+            margin: 0;
+            padding: .4rem .6rem;
+            font-size: 1.2rem;
+            font-weight: $mediumWeight;
+            text-align: right;
+            background: linear-gradient(
+                120deg,
+                $secondaryColor 0%,
+                $secondaryColor 70%,
+                $primaryColor 100%
+            );
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    }
+}
+
+.card-container {
+    display: grid;
+    gap: $gutter;
+    margin: 1.5rem $gutter;
+    .card {
+        border-radius: 12px;
+        background: $tertiaryColor;
+        padding-bottom: .5rem;
+        box-shadow:
+            0 2px 20px rgba(12, 10, 62, .02),
+            0 8px 80px rgba(12, 10, 62, .18);
+        .title {
+            background: $secondaryColor;
+            padding: 1.2rem 0;
+            border-radius: 12px 12px 0 0;
+            h3 {
+                color: #FFFFFF;
+                font-weight: $mediumWeight;
+                margin: 0;
+            }
+        }
+        img {
+            width: 100%;
+            height: auto;
+        }
+        ul li {
+            line-height: $leading;
+        }
+        ul li::marker {
+            color: $primaryColor;
+        }
+    }
+}
+
+.client {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: center;
+    justify-items: center;
+    gap: $gutter;
+    margin: 2.5rem $gutter;
+    opacity: .7;
+} //end main
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background: $secondaryColor;
+    margin-top: 8rem;
+} //end footer wrapper
+
+footer {
+    color: #FFFFFF;
+    font-size: .9rem;
+    padding: 2rem $gutter;
+    line-height: $leading;
+    a {
+        display: grid;
+        place-items: center;
+        color: #FFFFFF;
+        font-size: 1.8rem;
+        text-decoration: none;
+    }
+    a:hover {
+        color: $primaryColor;
+        text-decoration: underline;
+        text-underline-offset: 8px;
+    }
+    section {
+        padding: 1.5rem 0 2rem 0;
+        h3 {
+            margin: 0;
+            padding: 1.8rem 0 .5rem 0;
+            font-size: 1.4rem;
+            font-weight: $semiBoldWeight;
+        }
+        address {
+            font-style: normal;
+            margin-left: .8rem;
+        }
+    }
+    p {
+        border-top: 1px solid rgba(255, 255, 255, .3);
+        padding-top: 2.8rem;
+        text-align: center;
+    }
+} //end footer

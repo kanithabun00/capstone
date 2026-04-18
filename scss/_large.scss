@@ -1,0 +1,66 @@
+header, nav, main {
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* --------------------------- NAVIGATION --------------------------- */
+#theButton {
+    display: none;
+}
+
+nav {
+    margin: 0 $gutter;
+    ul {
+        display: flex;
+        justify-content: flex-end;
+        border-radius: 12px;
+    }
+    ul li:hover {
+        border-radius: 12px;
+    }
+    ul li a {
+        padding: .8rem 2rem;
+        margin: 0 .2rem;
+        border-radius: 12px;
+        background-color: #FFFFFF;
+        box-shadow:
+            0 2px 8px 0 rgba(99, 99, 99, 0.2),
+            inset 0px -6px 0px rgba(0, 0, 0, 0.08),
+            inset 0px -2px 0px rgba(0, 0, 0, 0.12);
+    }
+    ul li.active a {
+        background: $primaryColor;
+        color: #FFFFFF;
+        box-shadow:
+            0 2px 8px 0 rgba(249, 86, 79, 0.35),
+            inset 0px -6px 0px rgba(0, 0, 0, 0.12),
+            inset 0px -2px 0px rgba(0, 0, 0, 0.18);
+    }
+}
+
+/* --------------------------- MAIN --------------------------- */
+main {
+    h1 {
+        margin-top: 4rem;
+    }
+}
+
+.hero {
+    .overlay {
+        width: 75%;
+        top: 67%;
+        margin: $gutter;
+        h2 {
+            font-size: 2.6rem;
+            padding: 1.2rem 1.6rem; 
+        }
+    }
+}
+
+.card-container {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.client {
+    grid-template-columns: repeat(6, 1fr);
+}
